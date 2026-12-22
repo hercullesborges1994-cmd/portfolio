@@ -36,6 +36,7 @@ nav .bt{padding:10px 18px!important}
 .bt:hover{background:#ff2741;transform:translateY(-2px)}
 /* abertura: capas girando em 3D */
 .hero{min-height:calc(100svh - 66px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;padding-block:20px;overflow:hidden;background:radial-gradient(50% 70% at 78% 50%,#e3132c55,transparent)}
+#fechar{padding-top:40px;scroll-margin-top:66px}
 .hero .bt{margin-top:30px}
 .hero>div:first-child{position:relative;z-index:2}
 .roda{perspective:1300px;height:min(74svh,640px);display:grid;place-items:center}
@@ -90,9 +91,14 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 </style>
 </head>
 <body>
-<nav><a href="#inicio">Herculles Borges</a><a class="x" href="#nichos">Carrosséis</a><a class="x" href="#videos">Vídeos</a><a class="x" href="#metodo">Método</a><a class="x" href="#sobre">Sobre</a><a class="bt" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav><a href="#fechar">Herculles Borges</a><a class="x" href="#nichos">Carrosséis</a><a class="x" href="#videos">Vídeos</a><a class="x" href="#metodo">Método</a><a class="x" href="#sobre">Sobre</a><a class="bt" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">WhatsApp</a></nav>
 <main>
-<header class="hero in" id="inicio">
+<section class="obra verm" id="fechar">
+  <div class="in"><h2>Antes de fechar <b class="r">comigo</b></h2><p class="lead">Uma cena só, contínua, que atravessa as sete lâminas.</p></div>
+  <div class="cf" data-p="fechar" data-l="1,2,3,4,5,6,7"></div>
+</section>
+
+<header class="hero in">
   <div>
     <h1>Seu cliente decide em <b class="r">um segundo.</b></h1>
     <p class="lead">Eu faço esse segundo valer: carrosséis animados, vídeos e perfil arrumado para o seu negócio vender pelo Instagram.</p>
@@ -113,10 +119,6 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 <section class="obra" id="ets">
   <div class="in"><h2>Os ETs que <b class="r">seguram o dedo</b></h2><p class="lead">Carrossel com clima de cinema. Os sons caem na batida da música: ligue o som.</p></div>
   <div class="cf" data-p="ets" data-l="1,2,3,4,5" data-som></div>
-</section>
-<section class="obra verm" id="fechar">
-  <div class="in"><h2>Antes de fechar <b class="r">comigo</b></h2><p class="lead">Uma cena só, contínua, que atravessa as sete lâminas.</p></div>
-  <div class="cf" data-p="fechar" data-l="1,2,3,4,5,6,7"></div>
 </section>
 <section class="obra" id="polvo">
   <div class="in"><h2>Um polvo para <b class="r">dar conta de tudo</b></h2><p class="lead">Personagem 3D para explicar um serviço sem cansar quem lê.</p></div>
