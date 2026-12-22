@@ -115,7 +115,7 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 <section id="nichos">
   <div class="in">
     <h2>Escolha o <b class="r">seu negócio</b></h2>
-    <p class="lead">Onze áreas, cada uma com vídeo, voz e cor próprias. Arraste para o lado para ver as lâminas.</p>
+    <p class="lead">Onze áreas, cada uma com vídeo e cor próprios. Arraste para o lado para ver as lâminas.</p>
     <div class="tabs" role="group" aria-label="Escolha a área" id="tabs"></div>
   </div>
   <div id="palco"></div>
@@ -204,7 +204,7 @@ function carrossel(el, nome, laminas, som) {
 document.querySelectorAll('.cf').forEach(e => carrossel(e, e.dataset.p, e.dataset.l.split(','), 'som' in e.dataset));
 
 function nicho(k) {
-  $('#palco').innerHTML = '<div class="cf"></div>'; carrossel($('#palco').firstElementChild, k, [1, 2, 3, 4, 5].slice(0, NICHOS.find(n => n[0] === k)[2] || 3), true);
+  $('#palco').innerHTML = '<div class="cf"></div>'; carrossel($('#palco').firstElementChild, k, [1, 2, 3, 4, 5].slice(0, NICHOS.find(n => n[0] === k)[2] || 3));
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
 }
 $('#tabs').innerHTML = NICHOS.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('');
