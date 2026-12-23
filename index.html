@@ -161,9 +161,9 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 </main>
 <footer>Herculles Borges, União da Vitória/PR. (42) 99836-0429. Marcas que aparecem nas artes são exemplos, não clientes.</footer>
 <script>
-const NICHOS = [['corretor','Corretor de imóveis',5],['imovel','Imóveis'],['odonto','Odontologia'],['estetica','Estética'],['cirurgia','Cirurgia'],['fisio','Fisioterapia'],['burger','Hamburgueria'],['lanche','Lanchonete'],['acougue','Açougue'],['foto','Fotografia'],['igreja','Igreja']];   // chave, nome, laminas (3 se nao disser)
+const NICHOS = [['corretor','Corretor de imóveis',[6,7,8,9,1,2,3,4,5]],['imovel','Imóveis'],['odonto','Odontologia'],['estetica','Estética'],['cirurgia','Cirurgia'],['fisio','Fisioterapia'],['burger','Hamburgueria'],['lanche','Lanchonete'],['acougue','Açougue'],['foto','Fotografia'],['igreja','Igreja']];   // chave, nome, laminas na ordem (1 a 3 se nao disser)
 const ANTIGOS = { restaurante: 'burger' };   // links ja enviados continuam abrindo
-const VIDEOS = [['m/r-brasa','Comercial de hamburgueria'],['a/n5','Casa em tom de cinema'],['m/r-lanche','Anúncio de lanche'],['m/r-erro','Reels com motion'],['a/n2','Tour com o corretor'],['a/ev','Festa do Trator, com drone'],['a/n7','Terreno com medidas na tela'],['a/c1','Corte de streamer'],['a/n3','Apartamento à venda'],['a/c3','Corte de notícia']];
+const VIDEOS = [['m/r-cafe','1 foto, 9 posts: café gelado'],['m/r-brasa','Comercial de hamburgueria'],['a/n5','Casa em tom de cinema'],['m/r-lanche','Anúncio de lanche'],['m/r-erro','Reels com motion'],['a/n2','Tour com o corretor'],['a/ev','Festa do Trator, com drone'],['a/n7','Terreno com medidas na tela'],['a/c1','Corte de streamer'],['a/n3','Apartamento à venda'],['a/c3','Corte de notícia']];
 const $ = s => document.querySelector(s), parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const calar = menos => document.querySelectorAll('video').forEach(v => { if (v !== menos) { v.muted = true; v.closest('button')?.classList.remove('on') } });
 
@@ -204,7 +204,7 @@ function carrossel(el, nome, laminas, som) {
 document.querySelectorAll('.cf').forEach(e => carrossel(e, e.dataset.p, e.dataset.l.split(','), 'som' in e.dataset));
 
 function nicho(k) {
-  $('#palco').innerHTML = '<div class="cf"></div>'; carrossel($('#palco').firstElementChild, k, [1, 2, 3, 4, 5].slice(0, NICHOS.find(n => n[0] === k)[2] || 3));
+  $('#palco').innerHTML = '<div class="cf"></div>'; carrossel($('#palco').firstElementChild, k, NICHOS.find(n => n[0] === k)[2] || [1, 2, 3]);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
 }
 $('#tabs').innerHTML = NICHOS.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('');
