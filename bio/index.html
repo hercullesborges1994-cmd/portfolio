@@ -73,13 +73,18 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 #posts .txt{top:50%;transform:translateY(-50%);text-align:center}
 #posts .txt p{margin-inline:auto}
 #posts .txt .bt{margin-top:22px}
-/* 4. video que toma a tela */
-#video{height:215vh}
-#video .p{background:var(--f)}
-#video .tela{position:absolute;inset:0}
-#video video{width:100%;height:100%;object-fit:cover;display:block}
-#video .tela::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0c0c10e0);opacity:var(--s,0)}
-#video .a{top:86px;color:var(--k)}#video .a b{color:var(--r)}
+/* 4. a porta abre, a camera atravessa e a casa anda com o dedo */
+#video{height:430vh}
+#video .p{background:#0c0c10}
+#video canvas{position:absolute;inset:0;width:100%;height:100%}
+#video .som{position:absolute;inset:0;background:linear-gradient(#0c0c1066,#0000 22% 45%,#0c0c10e6);opacity:0}
+/* medidas da foto: proporcao, e o vao da porta em fracao da imagem */
+.fach{--a:.66667;--x:.26465;--y:.17122;--l:.47461;--h:.65885;--ih:max(100svh,calc(100vw/var(--a)));position:absolute;left:50%;top:50%;height:var(--ih);width:calc(var(--ih)*var(--a));margin:calc(var(--ih)/-2) 0 0 calc(var(--ih)*var(--a)/-2);transform-origin:calc((var(--x) + var(--l)/2)*100%) calc((var(--y) + var(--h)/2)*100%);will-change:transform}
+.vao{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:calc(var(--l)*100%);height:calc(var(--h)*100%);perspective:1400px;overflow:hidden}
+.folha{position:absolute;inset:-1px;transform-origin:0 50%;background:url(folha-p.webp) center/100% 100%;will-change:transform}
+.parede{position:absolute;inset:0;background:url(fachada-p.webp) center/100% 100%}
+.luz{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ffd9a0,#ffb35c55 45%,#0000 72%);mix-blend-mode:screen;opacity:0}
+#video .a{left:0;right:0;bottom:0;padding:120px clamp(20px,6vw,100px) max(9svh,64px);background:linear-gradient(#0c0c1000,#0c0c10e8 60%)}
 #video .b{bottom:max(9svh,64px)}
 #video .bt{margin-top:20px}
 /* 5. perfil que se monta */
@@ -111,8 +116,9 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 #fim h2 span{display:inline-block;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .6s;transition-delay:calc(var(--i)*70ms)}
 #fim:not(.on) h2 span{transform:translateY(70px) rotate(6deg);opacity:0}
 @media(min-width:860px){
+ .fach{--a:1.77683;--x:.39533;--y:.15834;--l:.20993;--h:.71945}.folha{background-image:url(folha-l.webp)}.parede{background-image:url(fachada-l.webp)}
  #dia .pes{right:0;height:92svh}
- #video .a,#perfil .txt:not(.fim),#pdf .txt{top:50%;transform:translateY(-50%);right:52%}
+ #perfil .txt:not(.fim),#pdf .txt{top:50%;transform:translateY(-50%);right:52%}
  .ap{left:73%;top:54%}.liv{left:73%;top:56%}
  #perfil .fim{left:clamp(20px,6vw,100px);right:auto;bottom:9svh}
  #pdf .p>.bt{left:clamp(20px,6vw,100px);transform:none;bottom:9svh}
@@ -143,7 +149,8 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 
 <section class="cena" id="video"><div class="p">
   <div class="txt a"><h2>Você manda <b>a gravação.</b></h2></div>
-  <div class="tela"><video muted loop playsinline preload="metadata" poster="casa.jpg" src="casa.mp4"></video></div>
+  <canvas aria-label="Passeio por dentro de uma casa, da cozinha até a piscina" role="img"></canvas><div class="som"></div>
+  <div class="fach" aria-hidden="true"><div class="vao"><div class="luz"></div><div class="folha"></div></div><div class="parede"></div></div>
   <div class="txt b"><h2>Eu devolvo o vídeo que <b>dá vontade de visitar.</b></h2><a class="bt" href="../#videos">Ver os vídeos</a></div>
 </div></section>
 
@@ -188,6 +195,18 @@ let i = 0;   // separa o texto em palavras, para animar uma a uma
 const parte = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.style.setProperty('--i', i++); s.textContent = w; f.append(s) }); n.replaceWith(f) } else [...n.childNodes].forEach(parte) };
 $$('#frase p').forEach(parte); const pal = $$('#frase span'); i = 0; parte($('#fim h2'));
 
+// casa em quadros: baixa quando a cena se aproxima, desenha o quadro que a rolagem pede
+const QN = 81, qs = []; let quadro = 0, ult = -1;
+function desenha() {
+  const c = $('canvas'), D = Math.min(devicePixelRatio, 2), w = Math.round(c.offsetWidth * D), h = Math.round(c.offsetHeight * D);
+  let k = quadro; while (k > 0 && !(qs[k]?.complete && qs[k].naturalWidth)) k--;   // ainda baixando: usa o anterior mais proximo
+  const m = qs[k]; if (!m?.complete || !m.naturalWidth || (k === ult && c.width === w && c.height === h)) return;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
+  const e = Math.max(w / m.naturalWidth, h / m.naturalHeight), x = m.naturalWidth * e, y = m.naturalHeight * e;
+  c.getContext('2d').drawImage(m, (w - x) / 2, (h - y) * .6, x, y); ult = k;
+}
+new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); for (let i = 0; i < QN; i++) { const m = new Image(); m.onload = desenha; m.src = `q/${String(i).padStart(2, 0)}.webp`; qs.push(m) } }, { rootMargin: '250% 0px' }).observe($('#video'));
+
 const CENAS = {
   dia(p) {   // a rolagem so faz a saida; o dia passa sozinho em ciclo()
     $('.pes').style.transform = `scale(${1 + p * .55}) translate(${-p * 16}%,${p * 5}%)`;
@@ -207,13 +226,14 @@ const CENAS = {
     const o = Math.max(1 - faixa(p, .1, .2), faixa(p, .84, .94)); $('#posts .txt').style.cssText = `opacity:${o};pointer-events:${o > .5 ? 'auto' : 'none'}`;   // o titulo sai para os posts passarem e volta no fim
   },
   video(p) {
-    const t = faixa(p, .12, .6), W = innerWidth, H = innerHeight, larga = W >= 860;
-    const w = larga ? H * .4 : W * .52, h = w * 1.78, cx = larga ? W * .73 : W / 2, cy = larga ? H * .53 : Math.min(H * .64, H - h / 2 - 20);
-    const q = [cy - h / 2, W - cx - w / 2, H - cy - h / 2, cx - w / 2].map(x => Math.max(0, x) * (1 - t));
-    $('.tela').style.clipPath = `inset(${q.map(x => x + 'px').join(' ')} round ${34 * (1 - t)}px)`;
-    $('.tela').style.setProperty('--s', t); $('#video video').style.transform = `scale(${1.12 - .12 * t})`;
-    $('#video .a').style.opacity = 1 - faixa(p, .16, .34);
-    const b = faixa(p, .52, .7); $('#video .b').style.cssText = `opacity:${b};transform:translateY(${70 - 70 * b}px);pointer-events:${b > .5 ? 'auto' : 'none'}`;
+    const abre = faixa(p, .05, .27), entra = Math.min(1, Math.max(0, (p - .13) / .27)), f = $('.fach'), W = innerWidth, H = innerHeight, larga = W >= 860;
+    const vao = f.offsetWidth * (larga ? .20993 : .47461), alto = f.offsetHeight * (larga ? .71945 : .65885), fim = Math.max(W / vao, H / alto) * 1.12;
+    $('.folha').style.cssText = `transform:rotateY(${88 * abre}deg);filter:brightness(${1 - .6 * abre});opacity:${1 - faixa(p, .3, .38)}`;
+    $('.luz').style.opacity = faixa(p, .05, .16) * (1 - faixa(p, .18, .34)) * .8;
+    f.style.transform = `scale(${Math.pow(fim, entra * entra * (3 - 2 * entra))})`; f.style.visibility = entra >= 1 ? 'hidden' : '';   // zoom exponencial: velocidade constante aos olhos
+    $('#video .a').style.opacity = 1 - faixa(p, .09, .19); $('.som').style.opacity = faixa(p, .34, .44);
+    quadro = Math.round(Math.min(1, Math.max(0, (p - .1) / .84)) * (QN - 1)); $('canvas').style.transform = `scale(${1.25 - .25 * faixa(p, .1, .42)})`; desenha();
+    const b = faixa(p, .72, .84); $('#video .b').style.cssText = `opacity:${b};transform:translateY(${70 - 70 * b}px);pointer-events:${b > .5 ? 'auto' : 'none'}`;
   },
   perfil(p) {
     const W = $('.ap').offsetWidth / 100;
@@ -253,7 +273,7 @@ function roda(t) {
 new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (parado) return; if (v && !diaNoAr) { diaNoAr = true; requestAnimationFrame(roda) } else diaNoAr = v }).observe($('#dia'));
 function nome() {   // nome escuro so nas cenas claras
   const c = [...document.querySelectorAll('.cena,#fim')].filter(e => e.getBoundingClientRect().top <= 34).pop()?.id;
-  $('.nome').classList.toggle('esc', c === 'perfil' || (c === 'dia' && +$('.tarde').style.opacity < .55) || (c === 'video' && +$('.tela').style.getPropertyValue('--s') < .8));
+  $('.nome').classList.toggle('esc', c === 'perfil' || (c === 'dia' && +$('.tarde').style.opacity < .55));
 }
 let noAr = false, fila = false;
 function pinta() {
@@ -269,8 +289,6 @@ function pinta() {
 const pede = () => { if (!fila) { fila = true; requestAnimationFrame(pinta) } };
 addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); document.fonts.ready.then(pede); pinta(); if (parado) ciclo(1); else requestAnimationFrame(roda);
 
-const vd = $('#video video');
-new IntersectionObserver(([e]) => e.isIntersecting && !parado ? vd.play().catch(() => {}) : vd.pause()).observe(vd);
 new IntersectionObserver(([e]) => e.isIntersecting && $('#fim').classList.add('on'), { threshold: .35 }).observe($('#fim'));
 </script>
 </body>
