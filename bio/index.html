@@ -30,9 +30,14 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 .txt{position:absolute;z-index:6;left:clamp(20px,6vw,100px);right:clamp(20px,6vw,100px)}
 .txt p{max-width:34ch;margin-top:16px}
 /* 1. do dia para a noite */
-#dia{height:330vh}
+#dia{height:165vh}
 #dia .p{background:var(--f)}
 .noite{position:absolute;inset:0;background:radial-gradient(60% 50% at 68% 45%,#3a1512,#0c0c10 75%);opacity:0}
+.tarde{position:absolute;inset:0;background:radial-gradient(75% 45% at 62% 62%,#ffb35c,#f0452c 45%,#5a1230 100%);opacity:0}
+.sol,.lua{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
+.sol{width:min(46vw,300px);aspect-ratio:1;background:radial-gradient(circle,#fff 0 24%,#ffd58a 40%,#ff9d3c55 56%,#0000 70%)}
+.lua{width:min(17vw,110px);aspect-ratio:1;background:radial-gradient(circle at 30% 34%,#8f929e66 0 9%,#0000 13%),radial-gradient(circle at 58% 24%,#8f929e55 0 6%,#0000 10%),radial-gradient(circle at 62% 60%,#8a8d9a66 0 15%,#0000 21%),radial-gradient(circle at 34% 70%,#8f929e4d 0 7%,#0000 12%),radial-gradient(circle at 78% 42%,#8f929e40 0 5%,#0000 9%),radial-gradient(circle at 38% 36%,#f7f4ea,#d8d5cb 60%,#8c8a86 100%);box-shadow:inset -10px -8px 22px #0c0c10a6,0 0 80px 12px #e9e4cf40}
+#dia h1 i{font-style:normal;display:inline-block;will-change:transform,opacity}
 #dia svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#8a8a96;stroke-width:1.4;opacity:.6}
 #dia path{stroke-dasharray:1}
 .pes{position:absolute;bottom:0;right:max(-14vw,-70px);height:min(86svh,158vw);transform-origin:60% 100%}
@@ -55,13 +60,13 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 .des::after{content:"";position:absolute;inset:0;background:var(--r);animation:cai 1.5s infinite}
 @keyframes cai{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 /* 2. frase que atravessa */
-#frase{height:300vh}
+#frase{height:200vh}
 #frase .p{background:var(--r);display:grid;align-content:center;padding:0 clamp(20px,6vw,100px)}
 #frase p{font:400 clamp(40px,11.4vw,128px)/1.14 Michroma,sans-serif;letter-spacing:-.065em;text-wrap:balance}
 #frase p+p{margin-top:.5em}
 #frase span{display:inline-block;opacity:.16;will-change:transform,opacity}
 /* 3. posts voando para a camera */
-#posts{height:480vh}
+#posts{height:310vh}
 #posts .p{background:radial-gradient(circle at 50% 50%,#26262e,#0c0c10 70%);perspective:900px}
 .tun{position:absolute;inset:0;transform-style:preserve-3d}
 .tun video{position:absolute;left:50%;top:50%;width:min(52vw,300px);aspect-ratio:4/5;margin:calc(min(52vw,300px)*-.62) calc(min(52vw,300px)*-.5);border-radius:16px;object-fit:cover;will-change:transform,opacity;box-shadow:0 30px 60px #000a}
@@ -69,7 +74,7 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 #posts .txt p{margin-inline:auto}
 #posts .txt .bt{margin-top:22px}
 /* 4. video que toma a tela */
-#video{height:300vh}
+#video{height:215vh}
 #video .p{background:var(--f)}
 #video .tela{position:absolute;inset:0}
 #video video{width:100%;height:100%;object-fit:cover;display:block}
@@ -78,7 +83,7 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 #video .b{bottom:max(9svh,64px)}
 #video .bt{margin-top:20px}
 /* 5. perfil que se monta */
-#perfil{height:360vh}
+#perfil{height:240vh}
 #perfil .p{background:var(--f);color:var(--k)}
 #perfil h2 b{color:var(--r)}
 #perfil .txt{top:82px}
@@ -88,7 +93,7 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 .ap img{position:absolute;width:calc(var(--w)/3 - 2px);aspect-ratio:4/5;object-fit:cover;will-change:transform;border-radius:2px;box-shadow:0 8px 20px #0c0c1033}
 #perfil .fim{top:auto;bottom:24px;text-align:center}
 /* 6. pdf que abre */
-#pdf{height:320vh}
+#pdf{height:235vh}
 #pdf .p{background:var(--r);perspective:1500px}
 #pdf .txt{top:82px}#pdf h2 b{color:#fff}
 .liv{--w:min(56vw,340px,40svh);position:absolute;left:50%;top:62%;width:var(--w);aspect-ratio:4/5;margin:calc(var(--w)*-.6) 0 0 calc(var(--w)/-2);transform-style:preserve-3d}
@@ -121,7 +126,7 @@ nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;bo
 <main>
 <section class="cena" id="dia"><div class="p">
   <svg viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 460C70 430 160 420 200 330S260 100 340 80 400 140 400 180" vector-effect="non-scaling-stroke"/></svg>
-  <div class="noite"></div>
+  <div class="tarde"></div><div class="noite"></div><div class="sol"></div><div class="lua"></div>
   <div class="hora" aria-hidden="true">09:00</div>
   <div class="pes"><img src="eu.webp" alt="Herculles, social media para corretor"><img src="eu.webp" alt=""></div>
   <div class="base"></div><div class="base"></div>
@@ -184,14 +189,10 @@ const parte = n => { if (n.nodeType === 3) { const f = document.createDocumentFr
 $$('#frase p').forEach(parte); const pal = $$('#frase span'); i = 0; parte($('#fim h2'));
 
 const CENAS = {
-  dia(p) {
-    const n = faixa(p, .18, .62), m = 540 + Math.round(887 * faixa(p, .05, .72));   // 09:00 ate 23:47
-    $('.hora').textContent = String(m / 60 | 0).padStart(2, 0) + ':' + String(m % 60).padStart(2, 0);
-    $('.hora').style.color = n > .5 ? '#fff' : ''; $('.noite').style.opacity = n; $('.pes img+img').style.opacity = n; $('.base').style.opacity = 1 - n; $('.base+.base').style.opacity = n;
-    $('.pes').style.transform = `scale(${1 + p * .16}) translateX(${-p * 5}%)`;
-    $('#dia path').style.strokeDashoffset = 1 - faixa(p, -.3, .3);
-    $('.d').style.cssText = `opacity:${1 - faixa(p, .3, .42)};transform:translateY(${-60 * faixa(p, .3, .42)}px)`;
-    $('.n').style.cssText = `opacity:${faixa(p, .42, .56)};transform:translateY(${60 - 60 * faixa(p, .42, .56)}px)`;
+  dia(p) {   // a rolagem so faz a saida; o dia passa sozinho em ciclo()
+    $('.pes').style.transform = `scale(${1 + p * .55}) translate(${-p * 16}%,${p * 5}%)`;
+    $('.hora').style.transform = `translateY(${-p * 130}px) scale(${1 + p * .25})`; $('.hora').style.opacity = 1 - faixa(p, .45, .9);
+    $('#dia .txt').style.transform = `translateY(${-p * 34}vh)`; $('.des').style.opacity = 1 - p * 5;
   },
   frase(p) {
     pal.forEach((e, i) => { const t = faixa(p, .04 + i * .092, .2 + i * .092); e.style.opacity = .16 + .84 * t; e.style.transform = `translateY(${22 - 22 * t}px) scale(${.96 + .04 * t})` });
@@ -228,6 +229,32 @@ const CENAS = {
     $('.liv').style.transform = `rotateX(${14 - 14 * a}deg) rotateY(${-24 + 24 * a}deg) translateX(${a * (innerWidth < 860 ? 16 : 22)}%) scale(${.92 + .12 * b})`;
   }
 };
+// abertura: 0 = manha, 1 = noite. Anoitece, espera a leitura e rebobina
+const pal2 = ['.d', '.n'].map(q => { const e = $(q); e.innerHTML = e.textContent.split(' ').map(w => `<i>${w}</i>`).join(' '); return [...e.children] });
+function ciclo(q) {
+  const n = faixa(q, .5, .9), W = innerWidth, H = innerHeight, m = 540 + Math.round(887 * q);   // 09:00 ate 23:47
+  $('.hora').textContent = String(m / 60 | 0).padStart(2, 0) + ':' + String(m % 60).padStart(2, 0); $('.hora').style.color = q > .33 ? '#fff' : '';
+  $('.noite').style.opacity = n; $('.pes img+img').style.opacity = n * .95; $('.base').style.opacity = 1 - faixa(q, .3, .6); $('.base+.base').style.opacity = faixa(q, .3, .62);
+  $('.tarde').style.opacity = faixa(q, .12, .5);
+  $('.sol').style.transform = `translate(-50%,-50%) translate(${W * (.12 + .75 * q)}px,${H * (.3 + 1.05 * q * q)}px)`;
+  $('.lua').style.transform = `translate(-50%,-50%) translate(${W * (W < 860 ? .14 : .52)}px,${H * (1.1 - (W < 860 ? .76 : .56) * faixa(q, .55, 1))}px)`;
+  $('#dia path').style.strokeDashoffset = 1 - faixa(q, 0, .35);
+  pal2[0].forEach((e, i) => { const k = faixa(q, .3 + i * .03, .46 + i * .03); e.style.opacity = 1 - k; e.style.transform = `translateY(${-46 * k}px) rotate(${-7 * k}deg)` });
+  pal2[1].forEach((e, i) => { const k = faixa(q, .58 + i * .04, .74 + i * .04); e.style.opacity = k; e.style.transform = `translateY(${54 - 54 * k}px) rotate(${8 - 8 * k}deg)` });
+  $('.n').style.opacity = 1; nome();
+}
+const TEMPO = [900, 2300, 3400, 900];   // ms: manha, anoitece, noite parada, rebobina
+let t0 = performance.now(), diaNoAr = true;
+function roda(t) {
+  if (!diaNoAr) return;
+  let x = Math.max(0, t - t0) % TEMPO.reduce((a, b) => a + b); const [a, b, c, d] = TEMPO;
+  ciclo(x < a ? 0 : (x -= a) < b ? x / b : (x -= b) < c ? 1 : 1 - (x - c) / d); requestAnimationFrame(roda);
+}
+new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (parado) return; if (v && !diaNoAr) { diaNoAr = true; requestAnimationFrame(roda) } else diaNoAr = v }).observe($('#dia'));
+function nome() {   // nome escuro so nas cenas claras
+  const c = [...document.querySelectorAll('.cena,#fim')].filter(e => e.getBoundingClientRect().top <= 34).pop()?.id;
+  $('.nome').classList.toggle('esc', c === 'perfil' || (c === 'dia' && +$('.tarde').style.opacity < .55) || (c === 'video' && +$('.tela').style.getPropertyValue('--s') < .8));
+}
 let noAr = false, fila = false;
 function pinta() {
   fila = false;
@@ -237,11 +264,10 @@ function pinta() {
     if (dentro || !pinta.ok || id === 'posts') f(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
   }
   pinta.ok = true;
-  const c = [...document.querySelectorAll('.cena,#fim')].filter(e => e.getBoundingClientRect().top <= 34).pop()?.id;   // nome escuro so nas cenas claras
-  $('.nome').classList.toggle('esc', c === 'perfil' || (c === 'dia' && +$('.noite').style.opacity < .5) || (c === 'video' && +$('.tela').style.getPropertyValue('--s') < .8));
+  nome();
 }
 const pede = () => { if (!fila) { fila = true; requestAnimationFrame(pinta) } };
-addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); document.fonts.ready.then(pede); pinta();
+addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); document.fonts.ready.then(pede); pinta(); if (parado) ciclo(1); else requestAnimationFrame(roda);
 
 const vd = $('#video video');
 new IntersectionObserver(([e]) => e.isIntersecting && !parado ? vd.play().catch(() => {}) : vd.pause()).observe(vd);
