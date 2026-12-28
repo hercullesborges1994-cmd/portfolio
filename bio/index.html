@@ -8,102 +8,244 @@
 <meta property="og:title" content="Herculles | Social Media para Corretor">
 <meta property="og:description" content="Você cuida da visita. Eu cuido do Instagram.">
 <meta property="og:image" content="https://hercullesborges1994-cmd.github.io/portfolio/m/capa-chave.jpg">
-<meta name="theme-color" content="#eef0f5">
+<meta name="theme-color" content="#121214">
 <style>
 @font-face{font-family:Michroma;src:url(m.woff2);font-display:swap}
 @font-face{font-family:Inter;src:url(../a/Inter-Variable.ttf);font-weight:100 900;font-display:swap}
-:root{--r:#e01212;--k:#121214;--f:#eef0f5}
+:root{--r:#e01212;--v:#ff4a40;--k:#0c0c10;--f:#eef0f5;--h:clamp(27px,7.6vw,84px)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--f);color:var(--k);font:400 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:480px;margin:auto;padding-bottom:0;overflow-x:clip}
-h1,h2{font:400 25px/1.32 Michroma,sans-serif;letter-spacing:-.045em;text-wrap:balance}
-h1 b,h2 b{font-weight:400;color:var(--r)}
-:focus-visible{outline:3px solid var(--r);outline-offset:3px}
-/* topo: ele de perfil, com o vidro do carrossel por cima */
-.topo{position:relative;height:640px;background:linear-gradient(90deg,#0000 calc(50% - .5px),#1212140f 50%,#0000 calc(50% + .5px)),radial-gradient(70% 45% at 70% 30%,#fff,#0000)}
-.topo svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#12121438;stroke-width:1.2}
-.topo path{stroke-dasharray:1;animation:risca 2.4s .3s both ease-out}
-@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.topo img{position:absolute;right:-26px;top:26px;width:372px;animation:entra 1.1s both cubic-bezier(.2,.8,.2,1);-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
-@keyframes entra{from{transform:translateX(60px);opacity:0}}
-.quem{position:absolute;left:22px;top:26px;font-size:14px;line-height:1.35}
-.quem b{display:block;font:400 15px/1.5 Michroma,sans-serif;letter-spacing:-.04em}
-.vidro{position:absolute;left:0;right:0;bottom:0;padding:28px 24px 26px;border-radius:26px;background:#121214c7;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff2e;color:#fff;animation:sobe .9s .35s both cubic-bezier(.2,.8,.2,1)}
-@keyframes sobe{from{transform:translateY(50px);opacity:0}}
-.vidro h1 b{color:#ff5148}
-.vidro p{margin-top:14px;color:#e2e2e6}
-.vidro strong{color:#fff}
-/* cartoes: texto de um lado, trabalho rodando do outro */
-.cs{display:grid;gap:18px;padding:22px 16px 60px}
-.c{position:relative;display:block;min-height:236px;padding:24px 176px 78px 22px;border-radius:26px;background:#fff;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 18px 40px -22px #12121466}
-.c h2{font-size:19px}
-.c p{margin-top:10px;font-size:16px;line-height:1.42;color:#3d3d44}
-.c span{position:absolute;left:22px;bottom:22px;background:var(--r);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;transition:transform .2s}
-.c:hover span,.c:active span{transform:translateX(5px)}
-.c.k{background:var(--k);color:#fff}.c.k p{color:#c9c9d0}.c.k h2 b{color:#ff5148}
-.c.v{background:var(--r);color:#fff}.c.v p{color:#fff}.c.v h2 b{color:#fff}.c.v span{background:var(--k)}
-.fone{position:absolute;right:14px;top:22px;width:142px;aspect-ratio:9/17;border-radius:22px;border:5px solid #0b0b0d;background:#0b0b0d;overflow:hidden;transform:rotate(6deg);box-shadow:0 20px 34px -12px #000a}
-.k .fone{border-color:#2c2c32}
-.fone video{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
-.leque{position:absolute;right:0;top:0;width:176px;height:100%}
-.leque video,.leque img{position:absolute;width:112px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 14px 26px -10px #000b}
-.leque>:nth-child(1){right:58px;top:22px;transform:rotate(-9deg)}
-.leque>:nth-child(2){right:8px;top:52px;transform:rotate(7deg)}
-.leque>:nth-child(3){right:36px;top:98px;transform:rotate(-2deg)}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff;height:100%;align-content:start;border-radius:16px;overflow:hidden}
-.grade i{grid-column:1/-1;font:600 9px/1.3 Inter;color:#121214;padding:12px 8px 8px}
-.grade i b{display:block;font-size:10px}
-.grade img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.pdf{position:absolute;right:26px;top:26px;width:138px;border-radius:3px 9px 9px 3px;transform:perspective(700px) rotateY(-20deg) rotate(3deg);box-shadow:-7px 5px 0 #8d0b0b,-10px 26px 34px -8px #0009}
-/* sobre e contato */
-.eu{background:var(--k);color:#fff;padding:54px 22px 50px;border-radius:34px 34px 0 0}
-.eu h2 b{color:#ff5148}
-.eu p{margin-top:16px;color:#d5d5da}
-.eu p strong{color:#fff}
-.bt{display:block;margin-top:30px;background:var(--r);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:18px;padding:19px;border-radius:16px}
-.eu small{display:block;margin-top:22px;text-align:center;font-size:15px}
-.eu small a{color:#fff;display:inline-block;padding:10px}
-.s{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}.s.fora{transform:translateY(46px);opacity:0}
-@media(max-width:374px){.c{padding-right:150px}.fone{width:122px}.leque{transform:scale(.85);transform-origin:100% 0}h1{font-size:22px}.c h2{font-size:17px}}
+body{background:var(--k);color:#fff;font:400 clamp(17px,1.4vw,21px)/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font:400 var(--h)/1.18 Michroma,sans-serif;letter-spacing:-.055em;text-wrap:balance}
+h2 b,h1 b{font-weight:400;color:var(--v)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bt{display:inline-block;background:var(--r);color:#fff;font-weight:700;text-decoration:none;padding:15px 24px;border-radius:14px;transition:transform .2s}
+.bt:hover{transform:scale(1.05)}.bt:active{transform:scale(.95)}main .bt{position:relative;overflow:hidden}main .bt::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 40%,#ffffff59 50%,#fff0 60%);transform:translateX(-100%);animation:brilho 3.4s infinite}@keyframes brilho{55%,100%{transform:translateX(100%)}}
+nav{position:fixed;z-index:50;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,56px);pointer-events:none}
+.nome{position:fixed;z-index:49;top:24px;left:clamp(16px,4vw,56px);font:400 16px/1.3 Michroma,sans-serif;letter-spacing:-.04em;color:#fff;transition:color .3s}.nome.esc{color:var(--k)}
+nav .bt{pointer-events:auto;margin-left:auto;padding:10px 16px;font-size:15px;border-radius:11px;background:#0c0c10;box-shadow:0 0 0 1.5px #ffffff59}
+/* cada cena fica presa na tela e a rolagem conduz o movimento */
+.cena,#fim{position:relative;margin-top:-36px}#dia{margin-top:0}.cena:not(#dia) .p,#fim{border-radius:36px 36px 0 0}
+.p{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.txt{position:absolute;z-index:6;left:clamp(20px,6vw,100px);right:clamp(20px,6vw,100px)}
+.txt p{max-width:34ch;margin-top:16px}
+/* 1. do dia para a noite */
+#dia{height:330vh}
+#dia .p{background:var(--f)}
+.noite{position:absolute;inset:0;background:radial-gradient(60% 50% at 68% 45%,#3a1512,#0c0c10 75%);opacity:0}
+#dia svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#8a8a96;stroke-width:1.4;opacity:.6}
+#dia path{stroke-dasharray:1}
+.pes{position:absolute;bottom:0;right:max(-14vw,-70px);height:min(86svh,158vw);transform-origin:60% 100%}
+.pes img{height:100%;display:block}
+.pes img+img{position:absolute;inset:0;opacity:0;filter:brightness(.52) contrast(1.12) sepia(.25)}
+.hora{position:absolute;z-index:5;left:clamp(20px,6vw,100px);top:78px;font:400 clamp(44px,13vw,170px)/1 Michroma,sans-serif;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:var(--k)}
+.pes img{animation:chega 1.3s both cubic-bezier(.16,.8,.2,1),respira 7s 1.3s infinite ease-in-out}
+@keyframes chega{from{translate:22% 0;scale:1.12;filter:blur(14px) brightness(1.6)}}
+@keyframes respira{50%{translate:-1% -.6%;scale:1.012}}
+.hora,#dia h1{animation:surge .9s .35s both cubic-bezier(.16,.8,.2,1)}#dia h1{animation-delay:.6s}
+@keyframes surge{from{translate:0 50px;clip-path:inset(0 0 100% 0)}to{clip-path:inset(-300%)}}
+.liv,.ap{animation:flutua 5s infinite ease-in-out}
+@keyframes flutua{50%{translate:0 -12px}}
+.base{position:absolute;inset:auto 0 0;height:46%;z-index:4;background:linear-gradient(#eef0f500,#eef0f5 58%)}.base+.base{background:linear-gradient(#0c0c1000,#0c0c10 62%);opacity:0}
+#dia .txt{bottom:max(9svh,64px)}
+#dia h1{position:relative}
+#dia h1 span{display:block}#dia .d{color:var(--k)}
+#dia h1 .n{position:absolute;left:0;right:0;bottom:0;color:var(--v);opacity:0}
+.des{position:absolute;z-index:6;bottom:22px;left:50%;width:2px;height:30px;background:#80808a66;overflow:hidden}
+.des::after{content:"";position:absolute;inset:0;background:var(--r);animation:cai 1.5s infinite}
+@keyframes cai{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+/* 2. frase que atravessa */
+#frase{height:300vh}
+#frase .p{background:var(--r);display:grid;align-content:center;padding:0 clamp(20px,6vw,100px)}
+#frase p{font:400 clamp(40px,11.4vw,128px)/1.14 Michroma,sans-serif;letter-spacing:-.065em;text-wrap:balance}
+#frase p+p{margin-top:.5em}
+#frase span{display:inline-block;opacity:.16;will-change:transform,opacity}
+/* 3. posts voando para a camera */
+#posts{height:480vh}
+#posts .p{background:radial-gradient(circle at 50% 50%,#26262e,#0c0c10 70%);perspective:900px}
+.tun{position:absolute;inset:0;transform-style:preserve-3d}
+.tun video{position:absolute;left:50%;top:50%;width:min(52vw,300px);aspect-ratio:4/5;margin:calc(min(52vw,300px)*-.62) calc(min(52vw,300px)*-.5);border-radius:16px;object-fit:cover;will-change:transform,opacity;box-shadow:0 30px 60px #000a}
+#posts .txt{top:50%;transform:translateY(-50%);text-align:center}
+#posts .txt p{margin-inline:auto}
+#posts .txt .bt{margin-top:22px}
+/* 4. video que toma a tela */
+#video{height:300vh}
+#video .p{background:var(--f)}
+#video .tela{position:absolute;inset:0}
+#video video{width:100%;height:100%;object-fit:cover;display:block}
+#video .tela::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0c0c10e0);opacity:var(--s,0)}
+#video .a{top:86px;color:var(--k)}#video .a b{color:var(--r)}
+#video .b{bottom:max(9svh,64px)}
+#video .bt{margin-top:20px}
+/* 5. perfil que se monta */
+#perfil{height:360vh}
+#perfil .p{background:var(--f);color:var(--k)}
+#perfil h2 b{color:var(--r)}
+#perfil .txt{top:82px}
+.ap{--w:min(58vw,300px,34svh);position:absolute;left:50%;top:58%;width:var(--w);margin-left:calc(var(--w)/-2);height:calc(var(--w)*1.4);transform:translateY(-38%)}
+.casca{position:absolute;inset:calc(var(--w)*-.26) calc(var(--w)*-.05) calc(var(--w)*-.06);border-radius:calc(var(--w)*.13);background:#fff;border:calc(var(--w)*.028) solid #0c0c10;box-shadow:0 50px 80px -30px #0c0c1080;font-size:calc(var(--w)*.058);line-height:1.35;padding:calc(var(--w)*.09) calc(var(--w)*.06)}
+.casca b{display:block}
+.ap img{position:absolute;width:calc(var(--w)/3 - 2px);aspect-ratio:4/5;object-fit:cover;will-change:transform;border-radius:2px;box-shadow:0 8px 20px #0c0c1033}
+#perfil .fim{top:auto;bottom:24px;text-align:center}
+/* 6. pdf que abre */
+#pdf{height:320vh}
+#pdf .p{background:var(--r);perspective:1500px}
+#pdf .txt{top:82px}#pdf h2 b{color:#fff}
+.liv{--w:min(56vw,340px,40svh);position:absolute;left:50%;top:62%;width:var(--w);aspect-ratio:4/5;margin:calc(var(--w)*-.6) 0 0 calc(var(--w)/-2);transform-style:preserve-3d}
+.liv>*{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+.liv img{position:absolute;inset:0;width:100%;height:100%;border-radius:2px 8px 8px 2px;backface-visibility:hidden}
+.liv .ver{background:#f7f7fa;transform:rotateY(180deg);position:absolute;inset:0;backface-visibility:hidden;border-radius:8px 2px 2px 8px}
+.liv>img{box-shadow:0 40px 60px -14px #0009}
+#pdf .p>.bt{background:#0c0c10;position:absolute;z-index:6;bottom:max(5svh,34px);left:50%;transform:translateX(-50%);white-space:nowrap}
+/* 7. fim */
+#fim{min-height:100svh;display:grid;align-content:center;padding:110px clamp(20px,6vw,100px);background:radial-gradient(60% 45% at 50% 100%,#8d0b0b,#0c0c10);text-align:center}
+#fim p{max-width:44ch;margin:22px auto 0;color:#dcdce2}#fim p strong{color:#fff}
+#fim .bt{margin:34px auto 0;font-size:20px;padding:20px 34px;animation:bate 1.7s infinite}
+@keyframes bate{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.07)}}
+#fim small{margin-top:26px;font-size:16px}#fim small a{display:inline-block;padding:10px}
+#fim h2 span{display:inline-block;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .6s;transition-delay:calc(var(--i)*70ms)}
+#fim:not(.on) h2 span{transform:translateY(70px) rotate(6deg);opacity:0}
+@media(min-width:860px){
+ #dia .pes{right:0;height:92svh}
+ #video .a,#perfil .txt:not(.fim),#pdf .txt{top:50%;transform:translateY(-50%);right:52%}
+ .ap{left:73%;top:54%}.liv{left:73%;top:56%}
+ #perfil .fim{left:clamp(20px,6vw,100px);right:auto;bottom:9svh}
+ #pdf .p>.bt{left:clamp(20px,6vw,100px);transform:none;bottom:9svh}
+ :root{--h:clamp(36px,4.5vw,84px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<b class="nome">Herculles</b><nav><a class="bt" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20quero%20arrumar%20o%20meu%20perfil%20de%20corretor." target="_blank" rel="noopener">Me chama</a></nav>
 <main>
-<header class="topo">
-  <svg viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 330C60 300 150 290 190 230S250 60 330 40 400 90 400 120"/></svg>
-  <div class="quem"><b>Herculles</b>Social media<br>para corretor</div>
-  <img src="eu.webp" alt="Herculles de perfil, de gola alta e blazer pretos">
-  <div class="vidro">
-    <h1>Mostrou imóvel o dia inteiro. <b>E ainda vai fazer post à noite?</b></h1>
-    <p>Eu faço os posts e os vídeos que fazem o cliente lembrar de você depois da visita. <strong>Você cuida da visita. Eu cuido do Instagram.</strong></p>
-  </div>
-</header>
-<div class="cs">
-  <a class="c s" href="../#nichos"><h2>Posts que <b>se mexem</b></h2><p>O cliente para, arrasta e lembra do seu imóvel.</p><span>Ver os posts</span>
-    <div class="leque" aria-hidden="true"><video muted loop playsinline preload="none" poster="../m/inteiro-3.jpg" src="../m/inteiro-3-mini.mp4"></video><video muted loop playsinline preload="none" poster="../m/corretor-6.jpg" src="../m/corretor-6-mini.mp4"></video><video muted loop playsinline preload="none" poster="../m/chave-1.jpg" src="../m/chave-1-mini.mp4"></video></div></a>
-  <a class="c k s" href="../#videos"><h2>Vídeo do <b>seu imóvel</b></h2><p>Você manda a gravação. Eu devolvo o vídeo que dá vontade de visitar.</p><span>Ver os vídeos</span>
-    <div class="fone" aria-hidden="true"><video muted loop playsinline preload="none" poster="casa.jpg" src="casa.mp4"></video></div></a>
-  <a class="c s" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20quero%20arrumar%20o%20meu%20perfil%20de%20corretor." target="_blank" rel="noopener"><h2>Perfil <b>arrumado</b></h2><p>Bio, destaques e capas. O cliente entende na hora o que você vende.</p><span>Arrumar o meu</span>
-    <div class="fone" aria-hidden="true"><div class="grade"><i><b>Seu perfil</b>Corretor de imóveis</i><img src="../m/inteiro-1.jpg" alt=""><img src="../m/corretor-8.jpg" alt=""><img src="../m/inteiro-3.jpg" alt=""><img src="../m/corretor-7.jpg" alt=""><img src="../m/inteiro-4.jpg" alt=""><img src="../m/corretor-6.jpg" alt=""><img src="../m/inteiro-2.jpg" alt=""><img src="../m/corretor-9.jpg" alt=""><img src="../m/chave-2.jpg" alt=""></div></div></a>
-  <a class="c v s" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20quero%20o%20PDF%20A%20regra%20do%20dia%20seguinte." target="_blank" rel="noopener"><h2>PDF grátis: <b>a regra do dia seguinte</b></h2><p>10 roteiros pra não perder cliente depois da visita.</p><span>Quero o PDF</span>
-    <img class="pdf" src="pdf.jpg" alt=""></a>
-</div>
-<section class="eu">
-  <h2 class="s">Eu olho o seu perfil <b>como quem vai comprar.</b></h2>
-  <p class="s">Se eu não entendo o que você vende, o cliente também não entende. É por aí que eu começo.</p>
-  <p class="s">Depois eu escrevo, monto e edito. <strong>Nada vai ao ar sem você aprovar.</strong></p>
-  <a class="bt s" href="https://wa.me/5542998360429?text=PERFIL%3A%20meu%20%40%20%C3%A9%20" target="_blank" rel="noopener">Me manda o seu @</a>
+<section class="cena" id="dia"><div class="p">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 460C70 430 160 420 200 330S260 100 340 80 400 140 400 180" vector-effect="non-scaling-stroke"/></svg>
+  <div class="noite"></div>
+  <div class="hora" aria-hidden="true">09:00</div>
+  <div class="pes"><img src="eu.webp" alt="Herculles, social media para corretor"><img src="eu.webp" alt=""></div>
+  <div class="base"></div><div class="base"></div>
+  <div class="txt"><h1><span class="d">Mostrou imóvel o dia inteiro.</span> <span class="n">E ainda vai fazer post à noite?</span></h1></div>
+  <div class="des" aria-hidden="true"></div>
+</div></section>
+
+<section class="cena" id="frase"><div class="p"><div><p>Você cuida da visita.</p><p>Eu cuido do Instagram.</p></div></div></section>
+
+<section class="cena" id="posts"><div class="p">
+  <div class="tun" aria-hidden="true"></div>
+  <div class="txt"><h2>Posts que <b>se mexem</b></h2><p>O cliente para, arrasta e lembra do seu imóvel.</p><a class="bt" href="../#nichos">Ver os posts</a></div>
+</div></section>
+
+<section class="cena" id="video"><div class="p">
+  <div class="txt a"><h2>Você manda <b>a gravação.</b></h2></div>
+  <div class="tela"><video muted loop playsinline preload="metadata" poster="casa.jpg" src="casa.mp4"></video></div>
+  <div class="txt b"><h2>Eu devolvo o vídeo que <b>dá vontade de visitar.</b></h2><a class="bt" href="../#videos">Ver os vídeos</a></div>
+</div></section>
+
+<section class="cena" id="perfil"><div class="p">
+  <div class="txt"><h2>Perfil <b>arrumado</b></h2><p>O cliente entende na hora o que você vende.</p></div>
+  <div class="ap" aria-hidden="true"><div class="casca"><b>Seu perfil</b>Corretor de imóveis</div></div>
+  <div class="txt fim"><a class="bt" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20quero%20arrumar%20o%20meu%20perfil%20de%20corretor." target="_blank" rel="noopener">Arrumar o meu</a></div>
+</div></section>
+
+<section class="cena" id="pdf"><div class="p">
+  <div class="txt"><h2>PDF grátis: a regra do dia seguinte</h2><p>10 roteiros pra não perder cliente depois da visita.</p></div>
+  <div class="liv" aria-hidden="true"><img src="pdf3.jpg" alt=""><div class="f2"><img src="pdf-3.jpg" alt=""><img class="ver" src="pdf-5.jpg" alt=""></div><div class="f1"><img src="pdf.jpg" alt=""><img class="ver" src="pdf-2.jpg" alt=""></div></div>
+  <a class="bt" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20quero%20o%20PDF%20A%20regra%20do%20dia%20seguinte." target="_blank" rel="noopener">Quero o PDF</a>
+</div></section>
+
+<section id="fim">
+  <h2>Eu olho o seu perfil <b>como quem vai comprar.</b></h2>
+  <p>Se eu não entendo o que você vende, o cliente também não entende. É por aí que eu começo.</p>
+  <p>Depois eu escrevo, monto e edito. <strong>Nada vai ao ar sem você aprovar.</strong></p>
+  <div><a class="bt" href="https://wa.me/5542998360429?text=PERFIL%3A%20meu%20%40%20%C3%A9%20" target="_blank" rel="noopener">Me manda o seu @</a></div>
   <small><a href="https://www.instagram.com/herculles_socialmidea/">@herculles_socialmidea</a></small>
 </section>
 </main>
 <script>
-// videos so rodam na tela; cartoes sobem ao aparecer
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: s }) => s && !parado ? v.play().catch(() => {}) : v.pause()), { threshold: .3 });
-document.querySelectorAll('video').forEach(v => io.observe(v));
-const ap = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('fora'); ap.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.s').forEach(e => { e.classList.add('fora'); ap.observe(e) });
+const faixa = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t) };   // 0 a 1 suave entre a e b
+
+// posts do tunel: x e y em % da propria largura, longe do texto do centro
+const T = ['chave-1', 'inteiro-3', 'corretor-6', 'inteiro-1', 'chave-4', 'corretor-7', 'inteiro-5', 'corretor-8', 'inteiro-4', 'corretor-9'];
+const POS = [[-78, -62], [80, 58], [70, -80], [-74, 76], [84, -30], [-86, 14], [30, 104], [-36, -108], [82, 84], [-80, -70]];
+$('.tun').innerHTML = T.map(k => `<video muted loop playsinline preload="none" poster="../m/${k}.jpg" src="../m/${k}-mini.mp4"></video>`).join('');
+const tun = $$('.tun video');
+
+// grade do perfil: cada post sai espalhado e cai no lugar
+const G = ['inteiro-1', 'corretor-8', 'inteiro-3', 'corretor-7', 'inteiro-4', 'corretor-6', 'inteiro-2', 'corretor-9', 'chave-2'];
+const ESP = [[-150, -60, -28], [150, -20, 14], [230, 40, 32], [-210, 90, 18], [60, 60, -40], [220, 130, -16], [-150, 200, 36], [-10, 230, -22], [170, 230, 24]];
+G.forEach((k, i) => { const m = new Image(); m.src = `../m/${k}.jpg`; m.alt = ''; m.style.left = `calc(var(--w)/3*${i % 3} + 1px)`; m.style.top = `calc((var(--w)/3 - 2px)*1.25*${i / 3 | 0} + ${(i / 3 | 0) * 2}px + var(--w)*.1)`; $('.ap').append(m) });
+const post = $$('.ap img');
+
+let i = 0;   // separa o texto em palavras, para animar uma a uma
+const parte = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.style.setProperty('--i', i++); s.textContent = w; f.append(s) }); n.replaceWith(f) } else [...n.childNodes].forEach(parte) };
+$$('#frase p').forEach(parte); const pal = $$('#frase span'); i = 0; parte($('#fim h2'));
+
+const CENAS = {
+  dia(p) {
+    const n = faixa(p, .18, .62), m = 540 + Math.round(887 * faixa(p, .05, .72));   // 09:00 ate 23:47
+    $('.hora').textContent = String(m / 60 | 0).padStart(2, 0) + ':' + String(m % 60).padStart(2, 0);
+    $('.hora').style.color = n > .5 ? '#fff' : ''; $('.noite').style.opacity = n; $('.pes img+img').style.opacity = n; $('.base').style.opacity = 1 - n; $('.base+.base').style.opacity = n;
+    $('.pes').style.transform = `scale(${1 + p * .16}) translateX(${-p * 5}%)`;
+    $('#dia path').style.strokeDashoffset = 1 - faixa(p, -.3, .3);
+    $('.d').style.cssText = `opacity:${1 - faixa(p, .3, .42)};transform:translateY(${-60 * faixa(p, .3, .42)}px)`;
+    $('.n').style.cssText = `opacity:${faixa(p, .42, .56)};transform:translateY(${60 - 60 * faixa(p, .42, .56)}px)`;
+  },
+  frase(p) {
+    pal.forEach((e, i) => { const t = faixa(p, .04 + i * .092, .2 + i * .092); e.style.opacity = .16 + .84 * t; e.style.transform = `translateY(${22 - 22 * t}px) scale(${.96 + .04 * t})` });
+  },
+  posts(p) {
+    tun.forEach((v, i) => {
+      const z = -3300 + p * 8300 - i * 330, vis = z < 760 && z > -3000;
+      v.style.transform = `translate3d(${POS[i][0]}%,${POS[i][1]}%,${z}px) rotate(${POS[i][0] * .1}deg)`;
+      v.style.opacity = vis ? faixa(z, -3000, -1500) * (1 - faixa(z, 480, 760)) : 0;
+      if (vis && noAr && !parado) v.play().catch(() => {}); else v.pause();
+    });
+    const o = Math.max(1 - faixa(p, .1, .2), faixa(p, .84, .94)); $('#posts .txt').style.cssText = `opacity:${o};pointer-events:${o > .5 ? 'auto' : 'none'}`;   // o titulo sai para os posts passarem e volta no fim
+  },
+  video(p) {
+    const t = faixa(p, .12, .6), W = innerWidth, H = innerHeight, larga = W >= 860;
+    const w = larga ? H * .4 : W * .52, h = w * 1.78, cx = larga ? W * .73 : W / 2, cy = larga ? H * .53 : Math.min(H * .64, H - h / 2 - 20);
+    const q = [cy - h / 2, W - cx - w / 2, H - cy - h / 2, cx - w / 2].map(x => Math.max(0, x) * (1 - t));
+    $('.tela').style.clipPath = `inset(${q.map(x => x + 'px').join(' ')} round ${34 * (1 - t)}px)`;
+    $('.tela').style.setProperty('--s', t); $('#video video').style.transform = `scale(${1.12 - .12 * t})`;
+    $('#video .a').style.opacity = 1 - faixa(p, .16, .34);
+    const b = faixa(p, .52, .7); $('#video .b').style.cssText = `opacity:${b};transform:translateY(${70 - 70 * b}px);pointer-events:${b > .5 ? 'auto' : 'none'}`;
+  },
+  perfil(p) {
+    const W = $('.ap').offsetWidth / 100;
+    post.forEach((m, i) => { const t = 1 - faixa(p, .1 + i * .045, .4 + i * .045), [x, y, r] = ESP[i];
+      m.style.transform = `translate(${x * W * t * .8}px,${y * W * t * .62}px) rotate(${r * t}deg) scale(${1 + .7 * t})`; m.style.zIndex = t > .02 ? 3 : 1 });
+    const c = faixa(p, .3, .62); $('.casca').style.cssText = `opacity:${c};transform:scale(${.8 + .2 * c})`;
+    const f = faixa(p, .74, .86); $('.fim').style.opacity = f; $('.fim').style.pointerEvents = f > .5 ? 'auto' : 'none';
+    $('.ap').style.rotate = `${3 * Math.sin(p * 5)}deg`;
+  },
+  pdf(p) {
+    const a = faixa(p, .16, .48), b = faixa(p, .5, .82);
+    $('.f1').style.transform = `translateZ(2px) rotateY(${-165 * a}deg)`; $('.f2').style.transform = `translateZ(${1 + 3 * b}px) rotateY(${-162 * b}deg)`;
+    $('.liv').style.transform = `rotateX(${14 - 14 * a}deg) rotateY(${-24 + 24 * a}deg) translateX(${a * (innerWidth < 860 ? 16 : 22)}%) scale(${.92 + .12 * b})`;
+  }
+};
+let noAr = false, fila = false;
+function pinta() {
+  fila = false;
+  for (const [id, f] of Object.entries(CENAS)) {
+    const r = $('#' + id).getBoundingClientRect(), dentro = r.top < innerHeight && r.bottom > 0;
+    if (id === 'posts') noAr = dentro;
+    if (dentro || !pinta.ok || id === 'posts') f(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
+  }
+  pinta.ok = true;
+  const c = [...document.querySelectorAll('.cena,#fim')].filter(e => e.getBoundingClientRect().top <= 34).pop()?.id;   // nome escuro so nas cenas claras
+  $('.nome').classList.toggle('esc', c === 'perfil' || (c === 'dia' && +$('.noite').style.opacity < .5) || (c === 'video' && +$('.tela').style.getPropertyValue('--s') < .8));
+}
+const pede = () => { if (!fila) { fila = true; requestAnimationFrame(pinta) } };
+addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); document.fonts.ready.then(pede); pinta();
+
+const vd = $('#video video');
+new IntersectionObserver(([e]) => e.isIntersecting && !parado ? vd.play().catch(() => {}) : vd.pause()).observe(vd);
+new IntersectionObserver(([e]) => e.isIntersecting && $('#fim').classList.add('on'), { threshold: .35 }).observe($('#fim'));
 </script>
 </body>
 </html>
