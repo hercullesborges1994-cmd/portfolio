@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://hercullesborges1994-cmd.github.io/portfolio/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:description" content="Carrosséis animados, Reels e perfil para corretor de imóveis.">
-<meta property="og:image" content="https://hercullesborges1994-cmd.github.io/portfolio/m/capa-corretor.jpg">
+<meta property="og:image" content="https://hercullesborges1994-cmd.github.io/portfolio/m/capa-chave.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#08080a">
 <style>
@@ -93,14 +93,14 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 @media(max-width:520px){.sem{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Herculles Borges", "description": "Social media, carrosséis animados e edição de vídeo para corretores de imóveis. Chame no WhatsApp.", "url": "https://hercullesborges1994-cmd.github.io/portfolio/", "image": "https://hercullesborges1994-cmd.github.io/portfolio/m/capa-corretor.jpg", "telephone": "+55 42 99836-0429", "address": {"@type": "PostalAddress", "addressLocality": "União da Vitória", "addressRegion": "PR", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/herculles_socialmidea/"], "knowsAbout": ["social media", "carrossel animado", "edição de vídeo", "Reels", "design para Instagram"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Herculles Borges", "description": "Social media, carrosséis animados e edição de vídeo para corretores de imóveis. Chame no WhatsApp.", "url": "https://hercullesborges1994-cmd.github.io/portfolio/", "image": "https://hercullesborges1994-cmd.github.io/portfolio/m/capa-chave.jpg", "telephone": "+55 42 99836-0429", "address": {"@type": "PostalAddress", "addressLocality": "União da Vitória", "addressRegion": "PR", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/herculles_socialmidea/"], "knowsAbout": ["social media", "carrossel animado", "edição de vídeo", "Reels", "design para Instagram"]}</script>
 </head>
 <body>
 <nav><a href="#fechar">Herculles Borges</a><a class="x" href="#nichos">Carrosséis</a><a class="x" href="#videos">Vídeos</a><a class="x" href="#metodo">Método</a><a class="x" href="#sobre">Sobre</a><a class="bt" href="https://wa.me/5542998360429?text=Oi%20Herculles%2C%20vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">WhatsApp</a></nav>
 <main>
 <section class="obra verm" id="fechar">
-  <div class="in"><h2>Antes de fechar <b class="r">comigo</b></h2><p class="lead">Uma cena só, contínua, que atravessa as sete lâminas.</p></div>
-  <div class="cf" data-p="fechar" data-l="1,2,3,4,5,6,7"></div>
+  <div class="in"><h2>Você abriu a porta. <b class="r">Outro entregou a chave.</b></h2><p class="lead">Uma cena só, contínua, que atravessa as quatro lâminas.</p></div>
+  <div class="cf" data-p="chave" data-l="1,2,3,4"></div>
 </section>
 
 <header class="hero in">
@@ -141,7 +141,7 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 
 <section id="sobre" class="in eu">
   <h2>Quem faz <b class="r">sou eu</b></h2>
-  <figure class="v"><button aria-label="Ligar ou desligar o som: Herculles se apresenta"><video muted loop playsinline preload="none" poster="m/r-podcast.jpg" src="m/r-podcast.mp4"></video></button></figure>
+  <figure class="v"><button aria-label="Ligar ou desligar o som: Herculles se apresenta"><video muted loop playsinline preload="none" poster="m/v-pov.jpg" src="m/v-pov.mp4"></video></button></figure>
 </section>
 
 <section class="fim in" id="contato">
@@ -152,13 +152,13 @@ footer{padding:26px var(--p);color:var(--m);font-size:15px}
 </main>
 <footer>Herculles Borges, União da Vitória/PR. (42) 99836-0429. Marcas que aparecem nas artes são exemplos, não clientes.</footer>
 <script>
-const NICHOS = [['corretor','Corretor de imóveis',[6,7,8,9,1,2,3,4,5]],['imovel','Imóveis']];   // chave, nome, laminas na ordem (1 a 3 se nao disser)
-const ANTIGOS = {};   // areas retiradas: o link antigo abre em corretor
-const VIDEOS = [['a/n5','Casa em tom de cinema'],['a/n2','Tour com o corretor'],['a/n7','Terreno com medidas na tela'],['a/n3','Apartamento à venda'],['m/r-erro','Reels com motion']];
+const NICHOS = [['inteiro','Imóvel inteiro',[1,2,3,4,5]],['corretor','O perfil é a porta',[6,7,8,9]]];   // chave, nome, laminas na ordem (1 a 3 se nao disser)
+const ANTIGOS = { imovel: 'inteiro' };   // links ja enviados continuam abrindo
+const VIDEOS = [['m/v-aconchegante','O corretor escreve "aconchegante"'],['m/v-7coisas','7 coisas para arrumar no perfil'],['m/v-nove','Os seus últimos nove posts'],['a/n2','Tour com o corretor'],['a/casa','Casa em tom de cinema'],['a/n7','Terreno com medidas na tela'],['a/n3','Apartamento à venda']];
 const $ = s => document.querySelector(s), parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const calar = menos => document.querySelectorAll('video').forEach(v => { if (v !== menos) { v.muted = true; v.closest('button')?.classList.remove('on') } });
 
-$('#roda').innerHTML = ['corretor-6','imovel-1','corretor-1','corretor-7','imovel-2','corretor-2','corretor-8','imovel-3','corretor-3','corretor-9','corretor-4','corretor-5'].map((k, i) => `<video src="m/${k}-mini.mp4" poster="m/${k}.jpg" muted loop playsinline preload="none" style="--i:${i}"></video>`).join('');
+$('#roda').innerHTML = ['chave-1','inteiro-1','corretor-6','inteiro-3','chave-2','corretor-7','inteiro-4','corretor-8','inteiro-5','chave-4','corretor-9','inteiro-2'].map((k, i) => `<video src="m/${k}-mini.mp4" poster="m/${k}.jpg" muted loop playsinline preload="none" style="--i:${i}"></video>`).join('');
 // capas da abertura em movimento (versoes de 320 px), so enquanto aparecem na tela
 new IntersectionObserver(([e]) => document.querySelectorAll('#roda video').forEach(v => e.isIntersecting && !parado ? v.play().catch(() => {}) : v.pause())).observe($('#roda'));
 
@@ -202,9 +202,9 @@ $('#tabs').innerHTML = NICHOS.map(([k, n]) => `<button data-k="${k}">${n}</butto
 $('#tabs').onclick = e => { const k = e.target.dataset.k; if (k) { nicho(k); history.replaceState(null, '', '#' + k) } };
 // link direto para uma area, ex.: portfolio/#odonto
 const l = location.hash.slice(1), h = ANTIGOS[l] || l, dir = NICHOS.some(([k]) => k === h);
-nicho(dir ? h : 'corretor'); if (dir) $('#nichos').scrollIntoView();
+nicho(dir ? h : 'inteiro'); if (dir) $('#nichos').scrollIntoView();
 
-$('#vs').innerHTML = VIDEOS.map(([f, n]) => `<figure class="v"><button aria-label="Ligar ou desligar o som: ${n}"><video muted loop playsinline preload="none" poster="${f}.jpg" src="${f}.mp4"></video></button><figcaption>${n}</figcaption></figure>`).join('');
+$('#vs').innerHTML = VIDEOS.map(([f, n]) => `<figure class="v"><button aria-label="Ligar ou desligar o som: ${n.replaceAll('"', '')}"><video muted loop playsinline preload="none" poster="${f}.jpg" src="${f}.mp4"></video></button><figcaption>${n}</figcaption></figure>`).join('');
 const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: s }) => { if (s && !parado) v.play().catch(() => {}); else { v.pause(); v.muted = true; v.parentElement.classList.remove('on') } }), { threshold: .6 });
 document.querySelectorAll('.v video').forEach(v => io.observe(v));
 document.onclick = e => { const b = e.target.closest('.v button'); if (!b) return; const v = b.firstElementChild, on = v.muted; calar(v); v.muted = !on; b.classList.toggle('on', on); if (on) v.play() };
